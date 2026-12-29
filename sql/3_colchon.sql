@@ -1,5 +1,6 @@
 -- ¿En qué meses fue más flaco el colchón?
 -- Colchón = precio de la botella - costo de la soya, ambos en soles por litro.
+-- No es ganancia: de ahí salen también importación, envasado, transporte e impuestos.
 -- JOIN une las tres tablas por fecha; 0.92 es la densidad aproximada (kg por litro).
 SELECT b.fecha,
        b.precio_soles                                                   AS botella,

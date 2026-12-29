@@ -11,7 +11,7 @@ SELECT fecha,
        precio_soles,
        ROUND(100.0 * (precio_soles / mes_anterior - 1), 1) AS variacion_pct
 FROM cambios
-WHERE mes_anterior IS NOT NULL
+WHERE mes_anterior IS NOT NULL   -- el primer mes no tiene con qué compararse
   AND fecha <> '2022-01-01'   -- cambio de base del INEI: esta variación no es confiable
 ORDER BY variacion_pct DESC
 LIMIT 5;
