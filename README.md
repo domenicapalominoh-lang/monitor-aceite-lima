@@ -19,8 +19,11 @@ Proyecto en desarrollo.
 
 ```
 pip install pandas
-python scripts/unir_datos.py
+python scripts/unir_datos.py   # limpia y une los datos
+python scripts/crear_base.py   # crea la base monitor.db
 ```
+
+Las consultas están en `sql/` y se ejecutan sobre `monitor.db`.
 
 ## Limitaciones
 
