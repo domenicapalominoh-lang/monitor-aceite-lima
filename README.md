@@ -2,9 +2,9 @@
 
 **Pregunta:** cuando sube el aceite de soya en el mercado internacional, ¿cuándo y cuánto cambia el precio de la botella de aceite en Lima?
 
-Proyecto en desarrollo.
+![Dashboard del precio del aceite en Lima](docs/dashboard.png)
 
-## Resultados hasta ahora
+## Resultados
 
 ### ¿Cuándo?
 
@@ -41,6 +41,7 @@ El cálculo es una regresión lineal múltiple de la variación mensual de la bo
 | `data/soya.csv` | Aceite de soya, US$ por tonelada | BCRP, serie PN01664XM | ene. 2018 a nov. 2026 |
 | `data/tipo_cambio.csv` | Soles por dólar, promedio mensual | BCRP, serie PN01207PM | ene. 2018 a nov. 2026 |
 | `data/datos_unidos.csv` | Las tres series juntas y la soya en soles por tonelada y por litro | Cálculo propio | ene. 2018 a nov. 2026 |
+| `data/rezagos.csv` | Correlación por meses de espera, con todos los meses y sin 2021 | Cálculo propio | ene. 2020 a nov. 2026 |
 
 `data/original/` guarda los archivos tal como se descargaron del BCRP.
 
@@ -50,7 +51,7 @@ El cálculo es una regresión lineal múltiple de la variación mensual de la bo
 pip install pandas matplotlib statsmodels
 python scripts/unir_datos.py   # limpia y une los datos
 python scripts/crear_base.py   # crea la base monitor.db
-python scripts/rezagos.py      # mide la espera y guarda docs/rezagos.png
+python scripts/rezagos.py      # mide la espera y guarda docs/rezagos.png y data/rezagos.csv
 python scripts/cuanto_sube.py  # estima cuánto sube la botella
 ```
 
@@ -67,6 +68,8 @@ Se pueden abrir con cualquier programa para SQLite o ejecutar con Python desde l
 ```
 python -c "import sqlite3, pandas as pd; print(pd.read_sql(open('sql/1_revisar_datos.sql', encoding='utf-8').read(), sqlite3.connect('monitor.db')))"
 ```
+
+El dashboard se abre con Power BI Desktop desde `powerbi/monitor-aceite.pbip`. La primera vez, cambia el parámetro `Carpeta` por la ruta de `data` en tu computadora y pulsa **Actualizar**.
 
 ## Limitaciones
 

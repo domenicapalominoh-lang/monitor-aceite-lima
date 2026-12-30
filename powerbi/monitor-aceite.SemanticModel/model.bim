@@ -1,0 +1,265 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"datos_unidos\",\"rezagos\",\"Carpeta\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "es-ES",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "Carpeta",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "description": "Carpeta data del repositorio en tu computadora",
+        "expression": "\"C:\\Users\\Domenica Palomino\\monitor-aceite-lima\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "39c295a8-8051-4e83-a3fe-a46ed71a4409"
+      }
+    ],
+    "sourceQueryCulture": "es-PE",
+    "tables": [
+      {
+        "name": "datos_unidos",
+        "columns": [
+          {
+            "name": "fecha",
+            "dataType": "dateTime",
+            "formatString": "mmm yyyy",
+            "lineageTag": "4fb165bc-68c9-45a8-92c8-d3f2e7ebadad",
+            "sourceColumn": "fecha",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "soya_usd_t",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "d24d1f3d-23fb-4407-9c8a-d051d8be3705",
+            "sourceColumn": "soya_usd_t",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "soles_por_dolar",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "3df075b2-e91b-4419-8ffa-6913563fa40b",
+            "sourceColumn": "soles_por_dolar",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "botella_soles_l",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "7929469e-7bda-49e4-ab7d-391dc6ccccb8",
+            "sourceColumn": "botella_soles_l",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "soya_soles_t",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "25d63499-6518-4b20-93aa-6d6149f51b71",
+            "sourceColumn": "soya_soles_t",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "soya_soles_l",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "f8843fab-7098-41bf-8865-81689f0545b7",
+            "sourceColumn": "soya_soles_l",
+            "summarizeBy": "average"
+          }
+        ],
+        "lineageTag": "ae24b4df-592b-475c-a8e8-98048ead3cce",
+        "measures": [
+          {
+            "name": "Botella",
+            "expression": "AVERAGE(datos_unidos[botella_soles_l])",
+            "formatString": "0.00",
+            "lineageTag": "d3f9a9c1-ec84-4dc7-b7d7-02cec26634b1"
+          },
+          {
+            "name": "Soya",
+            "expression": "AVERAGE(datos_unidos[soya_soles_l])",
+            "formatString": "0.00",
+            "lineageTag": "0481547d-aa51-46d7-a71b-65c0751ed252"
+          },
+          {
+            "name": "Colchón",
+            "expression": "[Botella] - [Soya]",
+            "formatString": "0.00",
+            "lineageTag": "c07f990e-2aaa-4cad-aa6c-5aed3ca23896"
+          },
+          {
+            "name": "Botella actual",
+            "expression": "CALCULATE([Botella], LASTDATE(datos_unidos[fecha]))",
+            "formatString": "0.00",
+            "lineageTag": "e6b9b44c-d309-4bbe-a80e-118256531285"
+          },
+          {
+            "name": "Soya actual",
+            "expression": "CALCULATE([Soya], LASTDATE(datos_unidos[fecha]))",
+            "formatString": "0.00",
+            "lineageTag": "5897033e-5674-486e-a828-6c51954ca819"
+          },
+          {
+            "name": "Colchón actual",
+            "expression": "CALCULATE([Colchón], LASTDATE(datos_unidos[fecha]))",
+            "formatString": "0.00",
+            "lineageTag": "737064bd-2858-42fe-b7a0-7e554680e22c"
+          },
+          {
+            "name": "Botella en un año",
+            "expression": [
+              "VAR ultimo = MAX(datos_unidos[fecha])",
+              "VAR hoy = CALCULATE([Botella], datos_unidos[fecha] = ultimo)",
+              "VAR antes = CALCULATE([Botella], datos_unidos[fecha] = EDATE(ultimo, -12))",
+              "VAR cambio = DIVIDE(hoy, antes) - 1",
+              "RETURN IF(cambio >= 0, \"▲ \", \"▼ \") & FORMAT(ABS(cambio), \"0.0%\", \"en-US\") & \" en un año\""
+            ],
+            "lineageTag": "1ecff387-61af-4ccb-bf20-7a97cb6bf1f9"
+          },
+          {
+            "name": "Soya en un año",
+            "expression": [
+              "VAR ultimo = MAX(datos_unidos[fecha])",
+              "VAR hoy = CALCULATE([Soya], datos_unidos[fecha] = ultimo)",
+              "VAR antes = CALCULATE([Soya], datos_unidos[fecha] = EDATE(ultimo, -12))",
+              "VAR cambio = DIVIDE(hoy, antes) - 1",
+              "RETURN IF(cambio >= 0, \"▲ \", \"▼ \") & FORMAT(ABS(cambio), \"0.0%\", \"en-US\") & \" en un año\""
+            ],
+            "lineageTag": "85bd844b-1c1e-4f6f-9ef4-79c58b3e9210"
+          },
+          {
+            "name": "Colchón en un año",
+            "expression": [
+              "VAR ultimo = MAX(datos_unidos[fecha])",
+              "VAR hoy = CALCULATE([Colchón], datos_unidos[fecha] = ultimo)",
+              "VAR antes = CALCULATE([Colchón], datos_unidos[fecha] = EDATE(ultimo, -12))",
+              "VAR cambio = hoy - antes",
+              "RETURN IF(cambio >= 0, \"▲ \", \"▼ \") & \"S/ \" & FORMAT(ABS(cambio), \"0.00\", \"en-US\") & \" en un año\""
+            ],
+            "lineageTag": "c0eeb276-40b5-4004-9437-abfa6411c474"
+          },
+          {
+            "name": "Colchón mínimo",
+            "expression": [
+              "VAR minimo = MINX(ALL(datos_unidos[fecha]), [Colchón])",
+              "RETURN IF([Colchón] = minimo, minimo)"
+            ],
+            "formatString": "0.00",
+            "lineageTag": "587d8333-c1fa-45bd-a501-c040a331246d"
+          },
+          {
+            "name": "Espera",
+            "expression": "\"4 a 6 meses\"",
+            "lineageTag": "98171e53-6822-4dbf-814b-b46e0ef3219b"
+          },
+          {
+            "name": "Espera detalle",
+            "expression": "\"tarda la botella en reaccionar\"",
+            "lineageTag": "0730325e-fe77-46a8-b64a-4b685029710b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "datos_unidos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Csv.Document(File.Contents(Carpeta & \"\\datos_unidos.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.None]),",
+                "    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),",
+                "    Tipos = Table.TransformColumnTypes(Encabezados, {{\"fecha\", type date}, {\"soya_usd_t\", type number}, {\"soles_por_dolar\", type number}, {\"botella_soles_l\", type number}, {\"soya_soles_t\", type number}, {\"soya_soles_l\", type number}}, \"en-US\"),",
+                "    Filtro = Table.SelectRows(Tipos, each [fecha] >= #date(2020, 1, 1))",
+                "in",
+                "    Filtro"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "rezagos",
+        "columns": [
+          {
+            "name": "meses",
+            "dataType": "int64",
+            "lineageTag": "cada5067-4661-437a-a99e-6836a9a843e1",
+            "sourceColumn": "meses",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "todos",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "ac96acf5-14f4-4f60-84fd-179cd7237a34",
+            "sourceColumn": "todos",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "sin_2021",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "d17ecf7d-f2a1-43b7-b971-8da18d333a8d",
+            "sourceColumn": "sin_2021",
+            "summarizeBy": "average"
+          }
+        ],
+        "lineageTag": "0fc026a7-1e3c-48ed-a5cf-8099f4c12ff4",
+        "measures": [
+          {
+            "name": "Todos los meses",
+            "expression": "AVERAGE(rezagos[todos])",
+            "formatString": "0.00",
+            "lineageTag": "b7cbf7c8-2702-4473-867f-2f87c0144f7e"
+          },
+          {
+            "name": "Sin 2021",
+            "expression": "AVERAGE(rezagos[sin_2021])",
+            "formatString": "0.00",
+            "lineageTag": "cb172ed1-a871-4f0f-b088-53a6dd25da4b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "rezagos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origen = Csv.Document(File.Contents(Carpeta & \"\\rezagos.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.None]),",
+                "    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),",
+                "    Tipos = Table.TransformColumnTypes(Encabezados, {{\"meses\", Int64.Type}, {\"todos\", type number}, {\"sin_2021\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

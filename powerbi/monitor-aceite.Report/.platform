@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "monitor-aceite"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9253e8f4-0f7c-514b-bc3f-614976012b2f"
+  }
+}
