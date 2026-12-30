@@ -2,15 +2,34 @@
 
 **Pregunta:** cuando sube el aceite de soya en el mercado internacional, ¿cuándo y cuánto cambia el precio de la botella de aceite en Lima?
 
-Proyecto en desarrollo. Por ahora responde el *cuándo*; falta medir el *cuánto*.
+Proyecto en desarrollo.
 
 ## Resultados hasta ahora
+
+### ¿Cuándo?
 
 **La botella se mueve unos 4 a 6 meses después que la soya.** La relación es casi nula en el mismo mes (0,09) y llega a su punto más alto con 4 meses de espera (0,45).
 
 ![Correlación entre la variación mensual de la botella y la de la soya de 0 a 12 meses antes](docs/rezagos.png)
 
 - **El plazo no es exacto.** El episodio de 2021 pesa mucho: sin ese año, el punto más alto pasa a 5 o 6 meses (0,36 y 0,37).
+
+### ¿Cuánto?
+
+**Si la soya sube 10 %, la botella sube cerca de 4 % en total, entre ese mes y los 6 siguientes. Sin contar 2021, cerca de 2 %.**
+
+| Meses usados | La botella sube | Intervalo de confianza de 95 % | R² |
+|---|---|---|---|
+| Todos (81) | 4,3 % | 1,9 % a 6,7 % | 0,47 |
+| Sin 2021 (69) | 2,0 % | 0,3 % a 3,6 % | 0,29 |
+| Sin 2021 ni 2022 (58) | 1,8 % | 0,3 % a 3,3 % | 0,32 |
+
+Es esperable que la botella suba menos que la soya: a precio internacional, la soya equivale en promedio a cerca de 40 % del precio de la botella.
+
+El cálculo es una regresión lineal múltiple de la variación mensual de la botella sobre la de la soya en el mismo mes y en los 6 anteriores.
+
+### El episodio de 2021
+
 - **Las mayores alzas fueron seguidas.** Los cinco mayores aumentos mensuales de la botella ocurrieron de abril a agosto de 2021; el mayor fue en julio (16,6 %).
 - **El colchón fue más delgado en mayo de 2021.** El colchón es el precio de la botella menos el precio internacional de la soya, en soles por litro. Bajó de 4,33 en noviembre de 2020 a 2,47 en mayo de 2021.
 
@@ -28,10 +47,11 @@ Proyecto en desarrollo. Por ahora responde el *cuándo*; falta medir el *cuánto
 ## Cómo ejecutarlo
 
 ```
-pip install pandas matplotlib
+pip install pandas matplotlib statsmodels
 python scripts/unir_datos.py   # limpia y une los datos
 python scripts/crear_base.py   # crea la base monitor.db
 python scripts/rezagos.py      # mide la espera y guarda docs/rezagos.png
+python scripts/cuanto_sube.py  # estima cuánto sube la botella
 ```
 
 Las consultas se ejecutan sobre `monitor.db`:
@@ -52,7 +72,8 @@ python -c "import sqlite3, pandas as pd; print(pd.read_sql(open('sql/1_revisar_d
 
 - La soya es un precio internacional, no el costo real de importar aceite al Perú.
 - El colchón no es ganancia: también cubre importación, envasado, transporte, impuestos y otros costos.
-- Una correlación no prueba que la soya cause el cambio en la botella, ni dice cuánto cambia el precio.
+- Ni la correlación ni la regresión prueban que la soya cause el cambio en la botella.
+- El efecto total solo cuenta los primeros 6 meses, y su tamaño depende mucho de incluir 2021.
 - Para pasar de toneladas a litros se usa una densidad aproximada de 0,92 kg por litro.
 - No todo el aceite que se vende en Lima es de soya.
 - La variación de diciembre de 2021 a enero de 2022 no es confiable: coincide con un cambio de base del índice del INEI. Se excluye de los cálculos de variación.
